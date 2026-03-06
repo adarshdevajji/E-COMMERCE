@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rental Confirmation - OneStop Ecommerce</title>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; line-height: 1.6; color: #333333; background-color: #f5f7fa; padding: 20px; }
+      .email-wrapper { max-width: 600px; margin: 0 auto; background-color: #ffffff; }
+      .header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 40px 30px; text-align: center; color: #ffffff; }
+      .logo { font-size: 32px; font-weight: 700; margin-bottom: 10px; letter-spacing: 1px; }
+      .header-subtitle { font-size: 16px; opacity: 0.95; margin-top: 5px; }
+      .content { padding: 40px 30px; }
+      .greeting { font-size: 18px; color: #333333; margin-bottom: 20px; font-weight: 600; }
+      .success-box { background: linear-gradient(135deg, #4caf50 0%, #45a049 100%); border-radius: 16px; padding: 35px 25px; text-align: center; margin: 35px 0; box-shadow: 0 10px 30px rgba(76, 175, 80, 0.3); }
+      .success-icon { font-size: 48px; margin-bottom: 15px; }
+      .success-title { font-size: 24px; font-weight: 700; color: #ffffff; margin-bottom: 10px; }
+      .rental-id { font-size: 18px; color: #ffffff; opacity: 0.95; font-weight: 600; }
+      .info-section { background-color: #f8f9fa; border-radius: 12px; padding: 25px; margin: 30px 0; border: 2px solid #e9ecef; }
+      .section-title { font-size: 18px; font-weight: 700; color: #333333; margin-bottom: 15px; padding-bottom: 10px; border-bottom: 2px solid #e9ecef; }
+      .detail-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #e9ecef; }
+      .detail-row:last-child { border-bottom: none; }
+      .detail-label { font-weight: 600; color: #555555; }
+      .detail-value { color: #333333; font-weight: 600; }
+      .items-list { margin: 20px 0; }
+      .item-row { padding: 15px 0; border-bottom: 1px solid #e9ecef; }
+      .item-row:last-child { border-bottom: none; }
+      .item-name { font-weight: 600; color: #333333; margin-bottom: 5px; }
+      .item-details { font-size: 14px; color: #666666; }
+      .total-section { background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%); border-radius: 12px; padding: 20px; margin: 20px 0; }
+      .total-row { display: flex; justify-content: space-between; padding: 8px 0; font-size: 16px; }
+      .total-row.final { font-size: 20px; font-weight: 700; color: #667eea; border-top: 2px solid #2196f3; padding-top: 15px; margin-top: 10px; }
+      .info-banner { background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%); border-left: 5px solid #ff9800; border-radius: 8px; padding: 20px; margin: 30px 0; }
+      .info-text { font-size: 15px; color: #e65100; line-height: 1.6; font-weight: 500; }
+      .cta-button { display: inline-block; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: #ffffff; padding: 18px 40px; text-decoration: none; border-radius: 50px; font-weight: 700; font-size: 16px; margin: 10px; text-align: center; box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4); text-transform: uppercase; letter-spacing: 0.5px; }
+      .cta-section { text-align: center; margin: 40px 0; }
+      .divider { height: 1px; background: linear-gradient(to right, transparent, #e0e0e0, transparent); margin: 35px 0; }
+      .footer { background-color: #f8f9fa; padding: 30px; text-align: center; border-top: 3px solid #e9ecef; }
+      .footer-text { font-size: 14px; color: #666666; line-height: 1.8; margin-bottom: 15px; }
+      .footer-note { font-size: 12px; color: #999999; margin-top: 20px; padding-top: 20px; border-top: 1px solid #e0e0e0; }
+      @media only screen and (max-width: 600px) { .content { padding: 25px 20px; } .header { padding: 30px 20px; } .cta-button { display: block; margin: 10px 0; } }
+    </style>
+  </head>
+  <body>
+    <div class="email-wrapper">
+      <div class="header">
+        <div class="logo">🛍️ OneStop</div>
+        <div class="header-subtitle">Ecommerce Platform</div>
+      </div>
+      <div class="content">
+        <div class="greeting">Hello {{user_name}}! 👋</div>
+        <div class="success-box">
+          <div class="success-icon">✅</div>
+          <div class="success-title">Rental Confirmed!</div>
+          <div class="rental-id">Rental ID: {{rental_id}}</div>
+        </div>
+        <div style="font-size: 16px; color: #555555; margin-bottom: 30px; line-height: 1.8">
+          Your rental has been confirmed and payment has been received. Your items will be prepared for delivery.
+        </div>
+        <div class="info-section">
+          <div class="section-title">📅 Rental Period</div>
+          <div class="detail-row">
+            <span class="detail-label">Start Date:</span>
+            <span class="detail-value">{{rental_start_date}}</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">End Date:</span>
+            <span class="detail-value">{{rental_end_date}}</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">Rental Days:</span>
+            <span class="detail-value">{{rental_days}} days</span>
+          </div>
+        </div>
+        <div class="info-section">
+          <div class="section-title">📦 Rental Items</div>
+          <div class="items-list">
+            {{rental_items}}
+          </div>
+        </div>
+        <div class="info-section">
+          <div class="section-title">📍 Delivery Address</div>
+          <div style="color: #333333; line-height: 1.8; margin-top: 10px">{{shipping_address}}</div>
+        </div>
+        <div class="total-section">
+          <div class="total-row">
+            <span>Rental Amount:</span>
+            <span>₹{{rental_amount}}</span>
+          </div>
+          <div class="total-row">
+            <span>Security Deposit:</span>
+            <span>₹{{security_deposit}}</span>
+          </div>
+          <div class="total-row final">
+            <span>Total Paid:</span>
+            <span>₹{{total_amount}}</span>
+          </div>
+        </div>
+        <div class="info-banner">
+          <span class="info-text">
+            <strong>💡 Important:</strong> Your security deposit of ₹{{security_deposit}} will be refunded after you return the items in good condition. Please return items by {{rental_end_date}} to avoid any late fees.
+          </span>
+        </div>
+        <div class="cta-section">
+          <a href="{{rental_tracking_url}}" class="cta-button">View Rental Details</a>
+        </div>
+        <div class="divider"></div>
+        <div style="font-size: 15px; color: #555555; line-height: 1.8">
+          <p style="margin-bottom: 15px"><strong>Return Instructions:</strong> Please return all items in their original condition by {{rental_end_date}}. We'll inspect the items and process your security deposit refund within 3-5 business days.</p>
+          <p>If you have any questions, please contact our support team.</p>
+        </div>
+      </div>
+      <div class="footer">
+        <div class="footer-text">
+          <p style="margin-bottom: 10px"><strong>Thank you for choosing our rental service! 🎉</strong></p>
+          <p>The OneStop Ecommerce Team</p>
+        </div>
+        <div class="footer-note">
+          <p>&copy; {{current_year}} OneStop Ecommerce. All rights reserved.</p>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
+

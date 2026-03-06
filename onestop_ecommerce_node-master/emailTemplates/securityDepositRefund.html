@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Security Deposit Refund - OneStop Ecommerce</title>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; line-height: 1.6; color: #333333; background-color: #f5f7fa; padding: 20px; }
+      .email-wrapper { max-width: 600px; margin: 0 auto; background-color: #ffffff; }
+      .header { background: linear-gradient(135deg, #4caf50 0%, #45a049 100%); padding: 40px 30px; text-align: center; color: #ffffff; }
+      .logo { font-size: 32px; font-weight: 700; margin-bottom: 10px; letter-spacing: 1px; }
+      .header-subtitle { font-size: 16px; opacity: 0.95; margin-top: 5px; }
+      .content { padding: 40px 30px; }
+      .greeting { font-size: 18px; color: #333333; margin-bottom: 20px; font-weight: 600; }
+      .success-box { background: linear-gradient(135deg, #4caf50 0%, #45a049 100%); border-radius: 16px; padding: 35px 25px; text-align: center; margin: 35px 0; box-shadow: 0 10px 30px rgba(76, 175, 80, 0.3); }
+      .success-icon { font-size: 48px; margin-bottom: 15px; }
+      .success-title { font-size: 24px; font-weight: 700; color: #ffffff; margin-bottom: 10px; }
+      .refund-amount { font-size: 32px; color: #ffffff; font-weight: 700; margin-top: 15px; }
+      .info-section { background-color: #f8f9fa; border-radius: 12px; padding: 25px; margin: 30px 0; border: 2px solid #e9ecef; }
+      .section-title { font-size: 18px; font-weight: 700; color: #333333; margin-bottom: 15px; padding-bottom: 10px; border-bottom: 2px solid #e9ecef; }
+      .detail-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #e9ecef; }
+      .detail-row:last-child { border-bottom: none; }
+      .detail-label { font-weight: 600; color: #555555; }
+      .detail-value { color: #333333; font-weight: 600; }
+      .deduction-box { background-color: #fff3e0; border-left: 5px solid #ff9800; border-radius: 8px; padding: 20px; margin: 20px 0; }
+      .deduction-text { font-size: 15px; color: #e65100; line-height: 1.6; }
+      .info-banner { background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%); border-left: 5px solid #4caf50; border-radius: 8px; padding: 20px; margin: 30px 0; }
+      .info-text { font-size: 15px; color: #2e7d32; line-height: 1.6; font-weight: 500; }
+      .cta-button { display: inline-block; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: #ffffff; padding: 18px 40px; text-decoration: none; border-radius: 50px; font-weight: 700; font-size: 16px; margin: 10px; text-align: center; box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4); text-transform: uppercase; letter-spacing: 0.5px; }
+      .cta-section { text-align: center; margin: 40px 0; }
+      .divider { height: 1px; background: linear-gradient(to right, transparent, #e0e0e0, transparent); margin: 35px 0; }
+      .footer { background-color: #f8f9fa; padding: 30px; text-align: center; border-top: 3px solid #e9ecef; }
+      .footer-text { font-size: 14px; color: #666666; line-height: 1.8; margin-bottom: 15px; }
+      .footer-note { font-size: 12px; color: #999999; margin-top: 20px; padding-top: 20px; border-top: 1px solid #e0e0e0; }
+      @media only screen and (max-width: 600px) { .content { padding: 25px 20px; } .header { padding: 30px 20px; } .cta-button { display: block; margin: 10px 0; } }
+    </style>
+  </head>
+  <body>
+    <div class="email-wrapper">
+      <div class="header">
+        <div class="logo">🛍️ OneStop</div>
+        <div class="header-subtitle">Ecommerce Platform</div>
+      </div>
+      <div class="content">
+        <div class="greeting">Hello {{user_name}}! 👋</div>
+        <div class="success-box">
+          <div class="success-icon">💰</div>
+          <div class="success-title">Security Deposit Refunded</div>
+          <div class="refund-amount">₹{{refund_amount}}</div>
+        </div>
+        <div style="font-size: 16px; color: #555555; margin-bottom: 30px; line-height: 1.8">
+          Your security deposit refund has been processed. The amount will be credited to your original payment method.
+        </div>
+        <div class="info-section">
+          <div class="section-title">💳 Refund Details</div>
+          <div class="detail-row">
+            <span class="detail-label">Rental ID:</span>
+            <span class="detail-value">{{rental_id}}</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">Original Deposit:</span>
+            <span class="detail-value">₹{{original_deposit}}</span>
+          </div>
+          {{deduction_row}}
+          <div class="detail-row">
+            <span class="detail-label">Refund Amount:</span>
+            <span class="detail-value" style="color: #4caf50; font-size: 18px;">₹{{refund_amount}}</span>
+          </div>
+          {{transaction_id_row}}
+          <div class="detail-row">
+            <span class="detail-label">Processing Time:</span>
+            <span class="detail-value">3-5 business days</span>
+          </div>
+        </div>
+        {{damage_details}}
+        <div class="info-banner">
+          <span class="info-text">
+            <strong>💡 Important:</strong> The refund will be credited to your original payment method. It may take 3-5 business days for the amount to reflect in your account, depending on your bank or payment provider.
+          </span>
+        </div>
+        <div class="cta-section">
+          <a href="{{rental_url}}" class="cta-button">View Rental Details</a>
+        </div>
+        <div class="divider"></div>
+        <div style="font-size: 15px; color: #555555; line-height: 1.8">
+          <p style="margin-bottom: 15px">If you don't see the refund in your account after 5 business days, please contact your bank or payment provider. If you need further assistance, our support team is here to help!</p>
+        </div>
+      </div>
+      <div class="footer">
+        <div class="footer-text">
+          <p style="margin-bottom: 10px"><strong>Thank you for using our rental service! 🎉</strong></p>
+          <p>The OneStop Ecommerce Team</p>
+        </div>
+        <div class="footer-note">
+          <p>&copy; {{current_year}} OneStop Ecommerce. All rights reserved.</p>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
+

@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Price Drop Alert - OneStop Ecommerce</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          "Helvetica Neue", Arial, sans-serif;
+        line-height: 1.6;
+        color: #333333;
+        background-color: #f5f7fa;
+        padding: 20px;
+      }
+      .email-wrapper {
+        max-width: 600px;
+        margin: 0 auto;
+        background-color: #ffffff;
+      }
+      .header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        padding: 40px 30px;
+        text-align: center;
+        color: #ffffff;
+      }
+      .logo {
+        font-size: 32px;
+        font-weight: 700;
+        margin-bottom: 10px;
+        letter-spacing: 1px;
+      }
+      .header-subtitle {
+        font-size: 16px;
+        opacity: 0.95;
+        margin-top: 5px;
+      }
+      .content {
+        padding: 40px 30px;
+      }
+      .greeting {
+        font-size: 18px;
+        color: #333333;
+        margin-bottom: 20px;
+        font-weight: 600;
+      }
+      .intro-text {
+        font-size: 16px;
+        color: #555555;
+        margin-bottom: 30px;
+        line-height: 1.8;
+      }
+      .price-alert-box {
+        background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        border-radius: 16px;
+        padding: 35px 25px;
+        text-align: center;
+        margin: 35px 0;
+        box-shadow: 0 10px 30px rgba(245, 87, 108, 0.3);
+      }
+      .alert-icon {
+        font-size: 48px;
+        margin-bottom: 15px;
+      }
+      .alert-title {
+        font-size: 24px;
+        font-weight: 700;
+        color: #ffffff;
+        margin-bottom: 25px;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+      }
+      .price-comparison {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 25px;
+        margin: 25px 0;
+        flex-wrap: wrap;
+      }
+      .price-box {
+        padding: 20px 25px;
+        border-radius: 12px;
+        min-width: 140px;
+      }
+      .old-price-box {
+        background-color: rgba(255, 255, 255, 0.2);
+      }
+      .old-price-label {
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        opacity: 0.9;
+        margin-bottom: 8px;
+        font-weight: 600;
+      }
+      .old-price-value {
+        font-size: 28px;
+        font-weight: 700;
+        text-decoration: line-through;
+        opacity: 0.8;
+      }
+      .arrow-icon {
+        font-size: 32px;
+        color: #ffffff;
+        font-weight: bold;
+      }
+      .new-price-box {
+        background-color: #ffffff;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+      }
+      .new-price-label {
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        color: #667eea;
+        margin-bottom: 8px;
+        font-weight: 600;
+      }
+      .new-price-value {
+        font-size: 36px;
+        font-weight: 700;
+        color: #4caf50;
+      }
+      .savings-badge {
+        background-color: #ffffff;
+        color: #f5576c;
+        padding: 12px 24px;
+        border-radius: 50px;
+        font-size: 16px;
+        font-weight: 700;
+        margin-top: 20px;
+        display: inline-block;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      }
+      .product-card {
+        background-color: #f8f9fa;
+        border-radius: 12px;
+        padding: 25px;
+        margin: 30px 0;
+        border: 2px solid #e9ecef;
+      }
+      .product-name {
+        font-size: 22px;
+        font-weight: 700;
+        color: #333333;
+        margin-bottom: 15px;
+        line-height: 1.4;
+      }
+      .product-details {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        font-size: 14px;
+        color: #666666;
+      }
+      .detail-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .detail-label {
+        font-weight: 600;
+        color: #555555;
+        min-width: 100px;
+      }
+      .detail-value {
+        color: #333333;
+      }
+      .info-banner {
+        background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+        border-left: 5px solid #2196f3;
+        border-radius: 8px;
+        padding: 20px;
+        margin: 30px 0;
+      }
+      .info-icon {
+        font-size: 24px;
+        margin-right: 10px;
+        vertical-align: middle;
+      }
+      .info-text {
+        font-size: 15px;
+        color: #1565c0;
+        line-height: 1.6;
+        font-weight: 500;
+      }
+      .cta-section {
+        text-align: center;
+        margin: 40px 0;
+      }
+      .cta-button {
+        display: inline-block;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: #ffffff;
+        padding: 18px 40px;
+        text-decoration: none;
+        border-radius: 50px;
+        font-weight: 700;
+        font-size: 16px;
+        margin: 10px;
+        text-align: center;
+        box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        transition: transform 0.2s, box-shadow 0.2s;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+      .cta-button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(102, 126, 234, 0.5);
+      }
+      .cta-button-secondary {
+        background: linear-gradient(135deg, #4caf50 0%, #45a049 100%);
+        box-shadow: 0 6px 20px rgba(76, 175, 80, 0.4);
+      }
+      .cta-button-secondary:hover {
+        box-shadow: 0 8px 25px rgba(76, 175, 80, 0.5);
+      }
+      .divider {
+        height: 1px;
+        background: linear-gradient(
+          to right,
+          transparent,
+          #e0e0e0,
+          transparent
+        );
+        margin: 35px 0;
+      }
+      .footer {
+        background-color: #f8f9fa;
+        padding: 30px;
+        text-align: center;
+        border-top: 3px solid #e9ecef;
+      }
+      .footer-text {
+        font-size: 14px;
+        color: #666666;
+        line-height: 1.8;
+        margin-bottom: 15px;
+      }
+      .footer-note {
+        font-size: 12px;
+        color: #999999;
+        margin-top: 20px;
+        padding-top: 20px;
+        border-top: 1px solid #e0e0e0;
+      }
+      .social-links {
+        margin: 20px 0;
+      }
+      .social-link {
+        display: inline-block;
+        margin: 0 10px;
+        color: #667eea;
+        text-decoration: none;
+        font-size: 14px;
+      }
+      @media only screen and (max-width: 600px) {
+        .content {
+          padding: 25px 20px;
+        }
+        .header {
+          padding: 30px 20px;
+        }
+        .price-comparison {
+          flex-direction: column;
+          gap: 15px;
+        }
+        .arrow-icon {
+          transform: rotate(90deg);
+        }
+        .cta-button {
+          display: block;
+          margin: 10px 0;
+        }
+        .product-name {
+          font-size: 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="email-wrapper">
+      <!-- Header -->
+      <div class="header">
+        <div class="logo">🛍️ OneStop</div>
+        <div class="header-subtitle">Ecommerce Platform</div>
+      </div>
+
+      <!-- Content -->
+      <div class="content">
+        <div class="greeting">Hello there! 👋</div>
+
+        <div class="intro-text">
+          We have exciting news! The price of a product you've added to your
+          cart has been reduced. This is a great opportunity to save money on
+          something you're already interested in!
+        </div>
+
+        <!-- Price Alert Box -->
+        <div class="price-alert-box">
+          <div class="alert-icon">🎉</div>
+          <div class="alert-title">Price Drop Alert!</div>
+
+          <div class="price-comparison">
+            <div class="price-box old-price-box">
+              <div class="old-price-label">Old Price</div>
+              <div class="old-price-value">₹{{old_price}}</div>
+            </div>
+
+            <div class="arrow-icon">→</div>
+
+            <div class="price-box new-price-box">
+              <div class="new-price-label">New Price</div>
+              <div class="new-price-value">₹{{new_price}}</div>
+            </div>
+          </div>
+
+          {{savings_badge}}
+        </div>
+
+        <!-- Product Information -->
+        <div class="product-card">
+          <div class="product-name">📦 {{product_name}}</div>
+          <div class="product-details">
+            <div class="detail-row">
+              <span class="detail-label">Product ID:</span>
+              <span class="detail-value">{{product_id}}</span>
+            </div>
+            {{category_info}}
+            <div class="detail-row" style="margin-top: 10px">
+              <span class="detail-label">Status:</span>
+              <span class="detail-value" style="color: #4caf50; font-weight: 600"
+                >✓ In Your Cart</span
+              >
+            </div>
+          </div>
+        </div>
+
+        <!-- Info Banner -->
+        <div class="info-banner">
+          <span class="info-icon">💡</span>
+          <span class="info-text">
+            <strong>Good to know:</strong> This product is already saved in your
+            cart! The new reduced price will automatically be applied when you
+            proceed to checkout. No need to add it again.
+          </span>
+        </div>
+
+        <!-- Call to Action Buttons -->
+        <div class="cta-section">
+          <a href="{{product_url}}" class="cta-button">View Product Details</a>
+          <a href="{{cart_url}}" class="cta-button cta-button-secondary"
+            >Go to Cart</a
+          >
+        </div>
+
+        <div class="divider"></div>
+
+        <div style="font-size: 15px; color: #555555; line-height: 1.8">
+          <p style="margin-bottom: 15px">
+            <strong>Why you're receiving this:</strong> You added this product
+            to your cart, and we wanted to make sure you're aware of the price
+            reduction so you don't miss out on this great deal!
+          </p>
+
+          <p style="margin-bottom: 15px">
+            <strong>What to do next:</strong> Click the buttons above to either
+            view the product details or go directly to your cart to complete
+            your purchase at the new reduced price.
+          </p>
+
+          <p>
+            If you have any questions or need assistance, our support team is
+            always here to help. Just reach out to us anytime!
+          </p>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <div class="footer">
+        <div class="footer-text">
+          <p style="margin-bottom: 10px">
+            <strong>Happy Shopping! 🛒</strong>
+          </p>
+          <p>The OneStop Ecommerce Team</p>
+        </div>
+
+        <div class="social-links">
+          <a href="#" class="social-link">Help Center</a> |
+          <a href="#" class="social-link">Contact Us</a> |
+          <a href="#" class="social-link">Privacy Policy</a>
+        </div>
+
+        <div class="footer-note">
+          <p>
+            <strong>📧 Email Notification:</strong> This is an automated
+            notification sent because you have this product in your shopping
+            cart.
+          </p>
+          <p style="margin-top: 10px">
+            To stop receiving price change notifications, simply remove this
+            product from your cart.
+          </p>
+          <p style="margin-top: 15px; font-size: 11px">
+            &copy; {{current_year}} OneStop Ecommerce. All rights reserved.
+          </p>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

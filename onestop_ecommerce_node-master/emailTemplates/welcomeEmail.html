@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Welcome to OneStop - OneStop Ecommerce</title>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; line-height: 1.6; color: #333333; background-color: #f5f7fa; padding: 20px; }
+      .email-wrapper { max-width: 600px; margin: 0 auto; background-color: #ffffff; }
+      .header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 40px 30px; text-align: center; color: #ffffff; }
+      .logo { font-size: 32px; font-weight: 700; margin-bottom: 10px; letter-spacing: 1px; }
+      .header-subtitle { font-size: 16px; opacity: 0.95; margin-top: 5px; }
+      .content { padding: 40px 30px; }
+      .greeting { font-size: 24px; color: #333333; margin-bottom: 20px; font-weight: 700; }
+      .welcome-box { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 16px; padding: 35px 25px; text-align: center; margin: 35px 0; box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3); }
+      .welcome-icon { font-size: 48px; margin-bottom: 15px; }
+      .welcome-title { font-size: 28px; font-weight: 700; color: #ffffff; margin-bottom: 10px; }
+      .info-section { background-color: #f8f9fa; border-radius: 12px; padding: 25px; margin: 30px 0; border: 2px solid #e9ecef; }
+      .section-title { font-size: 18px; font-weight: 700; color: #333333; margin-bottom: 15px; padding-bottom: 10px; border-bottom: 2px solid #e9ecef; }
+      .steps-list { list-style: none; padding: 0; }
+      .step-item { padding: 15px 0; border-bottom: 1px solid #e9ecef; display: flex; align-items: flex-start; }
+      .step-item:last-child { border-bottom: none; }
+      .step-number { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: #ffffff; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; margin-right: 15px; flex-shrink: 0; }
+      .step-content { flex: 1; }
+      .step-title { font-weight: 600; color: #333333; margin-bottom: 5px; }
+      .step-desc { font-size: 14px; color: #666666; }
+      .cta-button { display: inline-block; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: #ffffff; padding: 18px 40px; text-decoration: none; border-radius: 50px; font-weight: 700; font-size: 16px; margin: 10px; text-align: center; box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4); text-transform: uppercase; letter-spacing: 0.5px; }
+      .cta-section { text-align: center; margin: 40px 0; }
+      .divider { height: 1px; background: linear-gradient(to right, transparent, #e0e0e0, transparent); margin: 35px 0; }
+      .footer { background-color: #f8f9fa; padding: 30px; text-align: center; border-top: 3px solid #e9ecef; }
+      .footer-text { font-size: 14px; color: #666666; line-height: 1.8; margin-bottom: 15px; }
+      .footer-note { font-size: 12px; color: #999999; margin-top: 20px; padding-top: 20px; border-top: 1px solid #e0e0e0; }
+      @media only screen and (max-width: 600px) { .content { padding: 25px 20px; } .header { padding: 30px 20px; } .cta-button { display: block; margin: 10px 0; } }
+    </style>
+  </head>
+  <body>
+    <div class="email-wrapper">
+      <div class="header">
+        <div class="logo">🛍️ OneStop</div>
+        <div class="header-subtitle">Ecommerce Platform</div>
+      </div>
+      <div class="content">
+        <div class="greeting">Welcome, {{user_name}}! 🎉</div>
+        <div class="welcome-box">
+          <div class="welcome-icon">👋</div>
+          <div class="welcome-title">Welcome to OneStop!</div>
+        </div>
+        <div style="font-size: 16px; color: #555555; margin-bottom: 30px; line-height: 1.8">
+          Thank you for joining OneStop! We're excited to have you as part of our community. Get ready to discover amazing products and enjoy a seamless shopping experience.
+        </div>
+        <div class="info-section">
+          <div class="section-title">🚀 Getting Started</div>
+          <ul class="steps-list">
+            <li class="step-item">
+              <div class="step-number">1</div>
+              <div class="step-content">
+                <div class="step-title">Verify Your Email</div>
+                <div class="step-desc">Check your inbox for a verification code to activate your account</div>
+              </div>
+            </li>
+            <li class="step-item">
+              <div class="step-number">2</div>
+              <div class="step-content">
+                <div class="step-title">Complete Your Profile</div>
+                <div class="step-desc">Add your shipping address and payment information for faster checkout</div>
+              </div>
+            </li>
+            <li class="step-item">
+              <div class="step-number">3</div>
+              <div class="step-content">
+                <div class="step-title">Start Shopping</div>
+                <div class="step-desc">Browse our wide selection of products and add items to your cart</div>
+              </div>
+            </li>
+            <li class="step-item">
+              <div class="step-number">4</div>
+              <div class="step-content">
+                <div class="step-title">Enjoy Your Purchase</div>
+                <div class="step-desc">Track your orders and manage your account from your dashboard</div>
+              </div>
+            </li>
+          </ul>
+        </div>
+        <div class="cta-section">
+          <a href="{{verify_email_url}}" class="cta-button">Verify Your Email</a>
+          <a href="{{shop_url}}" class="cta-button">Start Shopping</a>
+        </div>
+        <div class="divider"></div>
+        <div style="font-size: 15px; color: #555555; line-height: 1.8">
+          <p style="margin-bottom: 15px"><strong>Need Help?</strong> Our support team is available 24/7 to assist you with any questions or concerns. Don't hesitate to reach out!</p>
+          <p>We're here to make your shopping experience as smooth and enjoyable as possible.</p>
+        </div>
+      </div>
+      <div class="footer">
+        <div class="footer-text">
+          <p style="margin-bottom: 10px"><strong>Happy Shopping! 🛒</strong></p>
+          <p>The OneStop Ecommerce Team</p>
+        </div>
+        <div class="footer-note">
+          <p>&copy; {{current_year}} OneStop Ecommerce. All rights reserved.</p>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
+

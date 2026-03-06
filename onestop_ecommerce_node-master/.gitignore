@@ -1,0 +1,16 @@
+node_modules/
+.env
+app.log
+*.log
+.DS_Store
+*.tmp
+*.bak
+*.swp
+*.swo
+*.sqlite
+*.db
+coverage/
+.vscode/
+.idea/
+*.pid
+npm-debug.log

@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Order Confirmation - OneStop Ecommerce</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          "Helvetica Neue", Arial, sans-serif;
+        line-height: 1.6;
+        color: #333333;
+        background-color: #f5f7fa;
+        padding: 20px;
+      }
+      .email-wrapper {
+        max-width: 600px;
+        margin: 0 auto;
+        background-color: #ffffff;
+      }
+      .header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        padding: 40px 30px;
+        text-align: center;
+        color: #ffffff;
+      }
+      .logo {
+        font-size: 32px;
+        font-weight: 700;
+        margin-bottom: 10px;
+        letter-spacing: 1px;
+      }
+      .header-subtitle {
+        font-size: 16px;
+        opacity: 0.95;
+        margin-top: 5px;
+      }
+      .content {
+        padding: 40px 30px;
+      }
+      .greeting {
+        font-size: 18px;
+        color: #333333;
+        margin-bottom: 20px;
+        font-weight: 600;
+      }
+      .success-box {
+        background: linear-gradient(135deg, #4caf50 0%, #45a049 100%);
+        border-radius: 16px;
+        padding: 35px 25px;
+        text-align: center;
+        margin: 35px 0;
+        box-shadow: 0 10px 30px rgba(76, 175, 80, 0.3);
+      }
+      .success-icon {
+        font-size: 48px;
+        margin-bottom: 15px;
+      }
+      .success-title {
+        font-size: 24px;
+        font-weight: 700;
+        color: #ffffff;
+        margin-bottom: 10px;
+      }
+      .order-id {
+        font-size: 18px;
+        color: #ffffff;
+        opacity: 0.95;
+        font-weight: 600;
+      }
+      .info-section {
+        background-color: #f8f9fa;
+        border-radius: 12px;
+        padding: 25px;
+        margin: 30px 0;
+        border: 2px solid #e9ecef;
+      }
+      .section-title {
+        font-size: 18px;
+        font-weight: 700;
+        color: #333333;
+        margin-bottom: 15px;
+        padding-bottom: 10px;
+        border-bottom: 2px solid #e9ecef;
+      }
+      .detail-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px 0;
+        border-bottom: 1px solid #e9ecef;
+      }
+      .detail-row:last-child {
+        border-bottom: none;
+      }
+      .detail-label {
+        font-weight: 600;
+        color: #555555;
+      }
+      .detail-value {
+        color: #333333;
+        font-weight: 600;
+      }
+      .items-list {
+        margin: 20px 0;
+      }
+      .item-row {
+        display: flex;
+        justify-content: space-between;
+        padding: 15px 0;
+        border-bottom: 1px solid #e9ecef;
+      }
+      .item-row:last-child {
+        border-bottom: none;
+      }
+      .item-info {
+        flex: 1;
+      }
+      .item-name {
+        font-weight: 600;
+        color: #333333;
+        margin-bottom: 5px;
+      }
+      .item-details {
+        font-size: 14px;
+        color: #666666;
+      }
+      .item-price {
+        font-weight: 700;
+        color: #667eea;
+        font-size: 16px;
+      }
+      .total-section {
+        background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+        border-radius: 12px;
+        padding: 20px;
+        margin: 20px 0;
+      }
+      .total-row {
+        display: flex;
+        justify-content: space-between;
+        padding: 8px 0;
+        font-size: 16px;
+      }
+      .total-row.final {
+        font-size: 20px;
+        font-weight: 700;
+        color: #667eea;
+        border-top: 2px solid #2196f3;
+        padding-top: 15px;
+        margin-top: 10px;
+      }
+      .cta-button {
+        display: inline-block;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: #ffffff;
+        padding: 18px 40px;
+        text-decoration: none;
+        border-radius: 50px;
+        font-weight: 700;
+        font-size: 16px;
+        margin: 10px;
+        text-align: center;
+        box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+      .cta-section {
+        text-align: center;
+        margin: 40px 0;
+      }
+      .divider {
+        height: 1px;
+        background: linear-gradient(
+          to right,
+          transparent,
+          #e0e0e0,
+          transparent
+        );
+        margin: 35px 0;
+      }
+      .footer {
+        background-color: #f8f9fa;
+        padding: 30px;
+        text-align: center;
+        border-top: 3px solid #e9ecef;
+      }
+      .footer-text {
+        font-size: 14px;
+        color: #666666;
+        line-height: 1.8;
+        margin-bottom: 15px;
+      }
+      .footer-note {
+        font-size: 12px;
+        color: #999999;
+        margin-top: 20px;
+        padding-top: 20px;
+        border-top: 1px solid #e0e0e0;
+      }
+      @media only screen and (max-width: 600px) {
+        .content {
+          padding: 25px 20px;
+        }
+        .header {
+          padding: 30px 20px;
+        }
+        .cta-button {
+          display: block;
+          margin: 10px 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="email-wrapper">
+      <div class="header">
+        <div class="logo">🛍️ OneStop</div>
+        <div class="header-subtitle">Ecommerce Platform</div>
+      </div>
+
+      <div class="content">
+        <div class="greeting">Hello {{user_name}}! 👋</div>
+
+        <div class="success-box">
+          <div class="success-icon">✅</div>
+          <div class="success-title">Order Confirmed!</div>
+          <div class="order-id">Order ID: {{order_id}}</div>
+        </div>
+
+        <div style="font-size: 16px; color: #555555; margin-bottom: 30px; line-height: 1.8">
+          Thank you for your order! We're excited to let you know that your order has been confirmed and payment has been received. We're preparing your items for shipment.
+        </div>
+
+        <div class="info-section">
+          <div class="section-title">📦 Order Details</div>
+          <div class="detail-row">
+            <span class="detail-label">Order ID:</span>
+            <span class="detail-value">{{order_id}}</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">Order Date:</span>
+            <span class="detail-value">{{order_date}}</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">Payment Method:</span>
+            <span class="detail-value">{{payment_method}}</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">Transaction ID:</span>
+            <span class="detail-value">{{transaction_id}}</span>
+          </div>
+        </div>
+
+        <div class="info-section">
+          <div class="section-title">📋 Order Items</div>
+          <div class="items-list">
+            {{order_items}}
+          </div>
+        </div>
+
+        <div class="info-section">
+          <div class="section-title">📍 Shipping Address</div>
+          <div style="color: #333333; line-height: 1.8; margin-top: 10px">
+            {{shipping_address}}
+          </div>
+        </div>
+
+        <div class="total-section">
+          <div class="total-row">
+            <span>Subtotal:</span>
+            <span>₹{{subtotal}}</span>
+          </div>
+          <div class="total-row">
+            <span>Shipping Charges:</span>
+            <span>₹{{shipping_charges}}</span>
+          </div>
+          <div class="total-row">
+            <span>Tax:</span>
+            <span>₹{{tax}}</span>
+          </div>
+          {{discount_row}}
+          <div class="total-row final">
+            <span>Total Amount:</span>
+            <span>₹{{total_amount}}</span>
+          </div>
+        </div>
+
+        <div class="cta-section">
+          <a href="{{order_tracking_url}}" class="cta-button">Track Your Order</a>
+        </div>
+
+        <div class="divider"></div>
+
+        <div style="font-size: 15px; color: #555555; line-height: 1.8">
+          <p style="margin-bottom: 15px">
+            <strong>What's Next?</strong> We'll send you another email when your order ships with tracking information. You can also track your order anytime using the link above.
+          </p>
+          <p>
+            If you have any questions about your order, please don't hesitate to contact our support team. We're here to help!
+          </p>
+        </div>
+      </div>
+
+      <div class="footer">
+        <div class="footer-text">
+          <p style="margin-bottom: 10px"><strong>Thank you for shopping with us! 🛒</strong></p>
+          <p>The OneStop Ecommerce Team</p>
+        </div>
+        <div class="footer-note">
+          <p>&copy; {{current_year}} OneStop Ecommerce. All rights reserved.</p>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
+
